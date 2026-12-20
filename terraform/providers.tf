@@ -1,9 +1,9 @@
 provider "aws" {
-    region = var.region
+  region = var.region
 
-    default_tags {
-        tags = {
-            project = var.project
-        }
+  default_tags {
+    tags = {
+      project = var.project
     }
+  }
 }
