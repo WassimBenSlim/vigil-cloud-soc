@@ -51,3 +51,48 @@ resource "aws_subnet" "mgmt" {
     Name = "vigil-mgmt"
   }
 }
+
+resource "aws_internet_gateway" "main" {
+
+  vpc_id = aws_vpc.main.id
+
+  tags = {
+    Name = "vigil-igw"
+  }
+}
+
+
+resource "aws_route_table" "public" {
+
+  vpc_id = aws_vpc.main.id
+
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.main.id
+  }
+
+  tags = {
+    Name = "vigil-public-rt"
+  }
+
+}
+
+resource "aws_route_table_association" "web" {
+  subnet_id      = aws_subnet.web.id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table_association" "db" {
+  subnet_id      = aws_subnet.db.id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table_association" "attacker" {
+  subnet_id      = aws_subnet.attacker.id
+  route_table_id = aws_route_table.public.id
+}
+
+resource "aws_route_table_association" "mgmt" {
+  subnet_id      = aws_subnet.mgmt.id
+  route_table_id = aws_route_table.public.id
+}
