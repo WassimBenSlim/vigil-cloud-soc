@@ -9,3 +9,4 @@ tfplan
 *.zip
 __pycache__/
 .venv/
+Project_Guide.md
