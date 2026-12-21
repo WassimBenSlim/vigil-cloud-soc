@@ -7,48 +7,24 @@ resource "aws_vpc" "main" {
   }
 }
 
-
-resource "aws_subnet" "web" {
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = "10.0.1.0/24"
-  availability_zone       = "eu-north-1a"
-  map_public_ip_on_launch = true
-
-  tags = {
-    Name = "virgil-web"
+locals {
+  subnets = {
+    web      = { cidr_block = "10.0.1.0/24" }
+    db       = { cidr_block = "10.0.2.0/24" }
+    attacker = { cidr_block = "10.0.3.0/24" }
+    mgmt     = { cidr_block = "10.0.4.0/24" }
   }
 }
 
-resource "aws_subnet" "db" {
+resource "aws_subnet" "this" {
+  for_each                = local.subnets
   vpc_id                  = aws_vpc.main.id
-  cidr_block              = "10.0.2.0/24"
+  cidr_block              = each.value.cidr_block
   availability_zone       = "eu-north-1a"
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "vigil-bd"
-  }
-}
-
-resource "aws_subnet" "attacker" {
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = "10.0.3.0/24"
-  availability_zone       = "eu-north-1a"
-  map_public_ip_on_launch = true
-
-  tags = {
-    Name = "virgil-attacker"
-  }
-}
-
-resource "aws_subnet" "mgmt" {
-  vpc_id                  = aws_vpc.main.id
-  cidr_block              = "10.0.4.0/24"
-  availability_zone       = "eu-north-1a"
-  map_public_ip_on_launch = true
-
-  tags = {
-    Name = "vigil-mgmt"
+    Name = "vigil-${each.key}"
   }
 }
 
@@ -77,22 +53,8 @@ resource "aws_route_table" "public" {
 
 }
 
-resource "aws_route_table_association" "web" {
-  subnet_id      = aws_subnet.web.id
-  route_table_id = aws_route_table.public.id
-}
-
-resource "aws_route_table_association" "db" {
-  subnet_id      = aws_subnet.db.id
-  route_table_id = aws_route_table.public.id
-}
-
-resource "aws_route_table_association" "attacker" {
-  subnet_id      = aws_subnet.attacker.id
-  route_table_id = aws_route_table.public.id
-}
-
-resource "aws_route_table_association" "mgmt" {
-  subnet_id      = aws_subnet.mgmt.id
+resource "aws_route_table_association" "this" {
+  for_each       = aws_subnet.this
+  subnet_id      = each.value.id
   route_table_id = aws_route_table.public.id
 }
