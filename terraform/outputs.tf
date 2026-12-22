@@ -17,3 +17,24 @@ output "security_group_ids" {
     attacker = aws_security_group.attacker.id
   }
 }
+
+output "instance_ids" {
+  description = "IDs of the instances, by name"
+  value = {
+    wazuh    = aws_instance.wazuh.id
+    web      = aws_instance.web.id
+    db       = aws_instance.db.id
+    attacker = aws_instance.attacker.id
+  }
+
+}
+
+output "private_ips" {
+  description = "Private IP addresses of the instances, by name"
+  value = {
+    wazuh    = aws_instance.wazuh.private_ip
+    web      = aws_instance.web.private_ip
+    db       = aws_instance.db.private_ip
+    attacker = aws_instance.attacker.private_ip
+  }
+}
