@@ -51,6 +51,12 @@ data "aws_iam_policy_document" "wazuh_s3_read" {
     actions   = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.logs.arn}/*"]
   }
+
+  statement {
+    sid       = "DescribeFlowLogs"
+    actions   = ["ec2:DescribeFlowLogs"]
+    resources = ["*"]
+  }
 }
 
 resource "aws_iam_role_policy" "wazuh_s3_read" {
