@@ -9,8 +9,10 @@
 
 <group name='custom,aws,security_group,'>
   <rule id='100002' level='10'>
+    <if_sid>80202</if_sid>
     <field name='aws.eventName'>AuthorizeSecurityGroupIngress</field>
     <match>0.0.0.0/0</match>
+    <options>no_full_log</options>
     <description>Security group opened to the internet</description>
     <mitre><id>T1562.007</id></mitre>
   </rule>
