@@ -1,0 +1,8 @@
+<group name='custom,authentication,'>
+  <rule id ='100001' level='10' frequency='8' timeframe='120'>
+    <if_matched_sid>5716</if_matched_sid>
+    <same_srcip />
+    <description>SSH brute force from the same source IP</description>
+    <mitre><id>T1110.001</id></mitre>
+  </rule>
+</group>
