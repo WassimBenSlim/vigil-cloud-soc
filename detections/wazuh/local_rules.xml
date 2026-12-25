@@ -17,3 +17,13 @@
     <mitre><id>T1562.007</id></mitre>
   </rule>
 </group>
+
+<group name='custom,aws,cloudtrail,'>
+  <rule id='100003' level='12'>
+    <if_sid>80202</if_sid>
+    <field name='aws.eventName'>StopLogging|DeleteTrail</field>
+    <options>no_full_log</options>
+    <description>CloudTrail logging stopped</description>
+    <mitre><id>T1562.008</id></mitre>
+  </rule>
+</group>
