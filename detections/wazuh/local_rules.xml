@@ -20,7 +20,7 @@
 
 <group name='custom,aws,cloudtrail,'>
   <rule id='100003' level='12'>
-    <if_sid>80202</if_sid>
+    <if_sid>80200</if_sid>
     <field name='aws.eventName'>StopLogging|DeleteTrail</field>
     <options>no_full_log</options>
     <description>CloudTrail logging stopped</description>
