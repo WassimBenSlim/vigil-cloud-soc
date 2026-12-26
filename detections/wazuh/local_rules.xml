@@ -27,3 +27,13 @@
     <mitre><id>T1562.008</id></mitre>
   </rule>
 </group>
+
+<group name='custom,aws,cloudtrail,'>
+  <rule id='100004' level='10'>
+    <if_sid>80253</if_sid>
+    <field name='aws.additionalEventData.MFAUsed'>No</field>
+    <options>no_full_log</options>
+    <description>Console login without MFA</description>
+    <mitre><id>T1078.004</id></mitre>
+  </rule>
+</group>
