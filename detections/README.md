@@ -6,3 +6,4 @@
 | 100003 | CloudTrail logging stopped (`StopLogging` / `DeleteTrail`) | T1562.008 | AWS CloudTrail via aws-s3 module (child of 80200) | 12 | Authorized trail maintenance, replacement, or destroy |
 | 100004 | Console login without MFA (`ConsoleLogin` success + `MFAUsed: No`) | T1078.004 | AWS CloudTrail via aws-s3 module (child of 80253) | 10 | Break-glass/root access, federated IdP enforcing MFA upstream |
 | 100005 | AdministratorAccess policy attached (`Attach*Policy` + `AdministratorAccess`) | T1098.003 | AWS CloudTrail via aws-s3 module (child of 80202) | 12 | Intentional admin grants, break-glass changes, Terraform IAM work |
+| 100006 | Internal port scan (10 rejected ports from one source in 120s) | T1046 | AWS VPC Flow Logs via aws-s3 module (child of 80402) | 8 | Authorized vulnerability scans, network inventory/monitoring probes |
