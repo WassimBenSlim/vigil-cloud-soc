@@ -51,7 +51,7 @@
 
 <group name='custom,aws,vpcflow,'>
   <rule id='100006' level='8' frequency='10' timeframe='120'>
-    <if_matched_sid>80402</if_sid>
+    <if_matched_sid>80402</if_matched_sid>
     <same_field>aws.srcaddr</same_field>
     <different_field>aws.dstport</different_field>
     <options>no_full_log</options>
