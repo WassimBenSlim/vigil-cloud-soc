@@ -48,3 +48,13 @@
     <mitre><id>T1098.003</id></mitre>
   </rule>
 </group>
+<group name='custom,aws,vpcflow,'>
+  <rule id='100006' level='8' frequency='10' timeframe='120'>
+    <if_sid>80402</if_sid>
+    <same_field>aws.srcaddr</same_field>
+    <different_field>aws.dstport</different_field>
+    <options>no_full_log</options>
+    <description>Internal port scan (multiple rejected ports from one source)</description>
+    <mitre><id>T1046</id></mitre>
+  </rule>
+</group>
