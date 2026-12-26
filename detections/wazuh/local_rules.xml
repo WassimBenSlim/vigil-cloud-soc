@@ -37,3 +37,14 @@
     <mitre><id>T1078.004</id></mitre>
   </rule>
 </group>
+
+<group name='custom,aws,iam,'>
+  <rule id='100005' level='12'>
+    <if_sid>80202</if_sid>
+    <field name='aws.eventName'>AttachUserPolicy|AttachRolePolicy|AttachGroupPolicy</field>
+    <match>AdministratorAccess</match>
+    <options>no_full_log</options>
+    <description>AdministratorAccess policy attached</description>
+    <mitre><id>T1098.003</id></mitre>
+  </rule>
+</group>
