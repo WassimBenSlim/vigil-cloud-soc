@@ -62,8 +62,9 @@
 
 <group name='custom,web,sql_injection,'>
   <rule id='100007' level='11' frequency='8' timeframe='120'>
-    <if_matched_sid>31103</if_matched_sid>
+    <if_matched_sid>31106</if_matched_sid>
     <same_srcip />
+    <url>union|select</url>
     <description>SQL Injection attempts from same source IP</description>
     <mitre><id>T1190</id></mitre>
   </rule>  
