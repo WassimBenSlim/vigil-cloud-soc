@@ -69,3 +69,12 @@
     <mitre><id>T1190</id></mitre>
   </rule>  
 </group>
+
+<group name='custom,authentication,sudo,'>
+  <rule id='100008' level='8'>
+    <if_sid>5402</if_sid>
+    <match>COMMAND=/bin/(ba)?sh|COMMAND=.*sudo -i|COMMAND=.*sudo --login</match>
+    <description>Sudo to a root shell</description>
+    <mitre><id>T1548.003</id></mitre>
+  </rule>
+</group>
