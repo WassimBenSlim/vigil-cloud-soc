@@ -1,0 +1,6 @@
+technique,rule_id,test,executed_at,detected,time_to_detect_s,false_positives,notes
+T1110.001,100001,hydra-ssh-web,2026-12-28 13:46 CET,detected-no-threshold,4,0,4 failures only (<8 threshold); stock 5763 also not reached; 40112/5551 fired instead
+T1110.001,100001,hydra-ssh-web-threshold,2026-12-28 14:53 CET,yes,4,0,9 failures then success; 100001 fired at 8th, beat stock 5763
+T1190,100007,sqlmap-web,2026-12-28 15:47 CET,yes,10,0,sqlmap level1 burst; 100007 fired x2; nginx 200s (no real DB)
+T1046,100006,nmap-scan-web,2026-12-28 15:20 CET,yes,600,0,nmap -Pn -sS -p 1-1000; first alert at poll ~10min after scan; fired repeatedly per poll batch; ignore=600 added (tuning)
+T1046,100006,nmap-scan-web-retest,2026-12-28 <retest-time> CET,yes,<measured>,0,retest after ignore=600; expect single alert per 10min window
