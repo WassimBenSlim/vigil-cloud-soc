@@ -88,3 +88,13 @@ resource "aws_vpc_security_group_egress_rule" "attacker_all" {
   ip_protocol       = "-1"
   cidr_ipv4         = "0.0.0.0/0"
 }
+
+
+resource "aws_vpc_security_group_ingress_rule" "web_ssh_lab_exception" {
+  count                        = var.lab_ssh_exception ? 1 : 0
+  security_group_id            = aws_security_group.web.id
+  ip_protocol                  = "tcp"
+  from_port                    = 22
+  to_port                      = 22
+  referenced_security_group_id = aws_security_group.attacker.id
+}
