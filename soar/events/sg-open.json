@@ -1,0 +1,13 @@
+{
+    "detail-type": "AWS API CALL via CloudTrail",
+    "source": "aws.ec2",
+    "region": "eu-north-1",
+    "detail":{
+        "eventName": "AuthorizeSecurityGroupIngress",
+        "eventTime": "2026-12-29T11:43:20Z",
+        "sourceIpAdrress": "203.0.113.10",
+        "userIdentity": { "arn": "arn:aws:iam::123456789012:user/test" },
+        "awsRegion": "eu-north-1",
+        "requestParameters" : { "groupId": "sg-0123456789abcdef0" }
+    }
+}

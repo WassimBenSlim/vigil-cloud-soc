@@ -1,6 +1,13 @@
 technique,rule_id,test,executed_at,detected,time_to_detect_s,false_positives,notes
 T1110.001,100001,hydra-ssh-web,2026-12-28 13:46 CET,detected-no-threshold,4,0,4 failures only (<8 threshold); stock 5763 also not reached; 40112/5551 fired instead
 T1110.001,100001,hydra-ssh-web-threshold,2026-12-28 14:53 CET,yes,4,0,9 failures then success; 100001 fired at 8th, beat stock 5763
-T1190,100007,sqlmap-web,2026-12-28 15:47 CET,yes,10,0,sqlmap level1 burst; 100007 fired x2; nginx 200s (no real DB)
+T1190,100007,sqlmap-web,2026-12-28 15:47 CET,yes,unknown,0,sqlmap level1 burst; 100007 fired x2; nginx 200s (no real DB)
 T1046,100006,nmap-scan-web,2026-12-28 15:20 CET,yes,600,0,nmap -Pn -sS -p 1-1000; first alert at poll ~10min after scan; fired repeatedly per poll batch; ignore=600 added (tuning)
-T1046,100006,nmap-scan-web-retest,2026-12-28 <retest-time> CET,yes,<measured>,0,retest after ignore=600; expect single alert per 10min window
+T1562.007,100002,stratus-sg-open-22,2026-12-29 12:43 CET,yes,299,0,Stratus opened throwaway SG port 22 from 0.0.0.0/0; cleaned immediately; Rule 100002 fired
+T1562.008,100003,stratus-cloudtrail-stop,2026-12-29 16:20 CET,yes,451,0,Stratus stopped throwaway trail; Rule 100003 fired; cleanup completed after adding s3:ListBucketVersions and s3:DeleteObjectVersion
+T1046,100006,nmap-scan-web-retest,2026-12-29 20:32 CET,yes,360,0,retest after ignore=600; one alert per poll batch instead of dozens
+T1548.003,100008,manual-sudo-shell-web,2026-12-29 20:51 CET,yes,unknown,0,temporary sudo-test user ran sudo /bin/bash on web; Rule 100008 fired live
+T1098.003,100005,console-attach-admin-user,2026-12-29 <creation-time> CET,yes,unknown,0,Created throwaway vigil-test-admin and attached AdministratorAccess via console; Rule 100005 fired
+T1078.004,100004,manual-console-login-skip,2026-12-29,not-executed,unknown,0,Stratus blocked by org SCP denying iam:CreateLoginProfile; manual console test skipped; rule verified only in Ruleset Test/logtest
+T1098.003,100005,console-attach-admin-user,2026-12-29 21:08 CET,yes,unknown,0,Created throwaway vigil-test-admin via console and attached AdministratorAccess; Rule 100005 fired live; user deleted after test
+T1548.003,100008,manual-sudo-shell-web,2026-12-29 20:51 CET,yes,unknown,0,Temporary sudo-test user ran sudo /bin/bash on web; whoami confirmed root; Rule 100008 fired live 3x; user deleted
